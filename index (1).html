@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Aviator - Elephant Bet & Bantu Bet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #990000 0%, #3d0000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Cabeçalho e Seletor de Casa */
+        .header {
+            background-color: rgba(20, 20, 20, 0.85);
+            border: 1px solid #ff3333;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .header h1 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: #ff4d4d;
+        }
+
+        .casas {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .casa-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #1e1e1e;
+            color: #aaa;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .casa-btn.ativo {
+            background-color: #d90429;
+            color: #fff;
+            border-color: #ff758f;
+        }
+
+        /* Painel idêntico à imagem enviada */
+        .historico-card {
+            background-color: #1b1c1d;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            border: 1px solid #2c2d30;
+        }
+
+        .historico-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            color: #d1d1d1;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .fechar-icone {
+            background-color: #2c2d30;
+            color: #9e9e9e;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .grid-velas {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px 6px;
+            text-align: center;
+        }
+
+        .vela {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        /* Cores oficiais do Aviator */
+        .azul { color: #34b4ff; }     /* 1.00x a 1.99x */
+        .roxo { color: #913ef8; }     /* 2.00x a 9.99x */
+        .rosa { color: #c017b4; text-shadow: 0 0 8px rgba(192, 23, 180, 0.5); } /* 10.00x+ */
+
+        /* Painel de Simulação / Análise de Tendência */
+        .analise-card {
+            background-color: rgba(20, 20, 20, 0.9);
+            border: 1px solid #ff3333;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .status-sinal {
+            font-size: 0.85rem;
+            color: #ccc;
+            margin-bottom: 6px;
+        }
+
+        .previsao-valor {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff4dff;
+            margin-bottom: 10px;
+        }
+
+        .controles {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: #121212;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .btn-add {
+            padding: 10px 16px;
+            background-color: #c017b4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-add:hover {
+            background-color: #a01296;
+        }
+
+        .aviso {
+            font-size: 0.72rem;
+            color: #ffcccc;
+            text-align: center;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Cabeçalho -->
+    <div class="header">
+        <h1>Painel Aviator • Monitor de Velas</h1>
+        <div class="casas">
+            <button class="casa-btn ativo" onclick="selecionarCasa(this, 'Elephant Bet')">Elephant Bet</button>
+            <button class="casa-btn" onclick="selecionarCasa(this, 'Bantu Bet')">Bantu Bet</button>
+        </div>
+    </div>
+
+    <!-- Histórico no formato exato da imagem -->
+    <div class="historico-card">
+        <div class="historico-topo">
+            <span>Histórico da ronda</span>
+            <span class="fechar-icone" onclick="limparHistorico()" title="Resetar">✕</span>
+        </div>
+        <div class="grid-velas" id="gridVelas"></div>
+    </div>
+
+    <!-- Painel de Análise Estatística -->
+    <div class="analise-card">
+        <div class="status-sinal" id="casaAtivaTexto">Conectado ao modo de registro: Elephant Bet</div>
+        <div class="previsao-valor" id="indicadorRosa">Aguardando sequência...</div>
+        <div style="font-size: 0.85rem; color: #bbb;" id="detalheAnalise">
+            Insira os últimos resultados para calcular o intervalo entre velas rosa (10x+).
+        </div>
+
+        <div class="controles">
+            <input type="number" id="novaVela" step="0.01" min="1.00" placeholder="Ex: 1.45 ou 15.20">
+            <button class="btn-add" onclick="adicionarVela()">Adicionar Vela</button>
+        </div>
+    </div>
+
+    <div class="aviso">
+        Nota: Este painel é uma ferramenta visual de registro estatístico. O Aviator opera por algoritmos aleatórios (RNG) e não é possível prever resultados futuros com garantia. Jogue com responsabilidade.
+    </div>
+</div>
+
+<script>
+    // Dados iniciais inspirados na imagem enviada
+    let historico = [
+        7.36, 1.27, 3.15, 1.61, 1.06, 1.13, 1.17,
+        1.66, 1.00, 5.93, 141.07, 1.30, 2.15, 1.59,
+        1.93, 10.96, 21.11, 1.01, 2.23, 1.12, 1.09,
+        312.34, 1.53, 1.00, 1.44, 1.18
+    ];
+
+    function obterClasseCor(valor) {
+        if (valor >= 10.00) return 'rosa';
+        if (valor >= 2.00) return 'roxo';
+        return 'azul';
+    }
+
+    function renderizar() {
+        const grid = document.getElementById('gridVelas');
+        grid.innerHTML = '';
+
+        historico.forEach(valor => {
+            const span = document.createElement('span');
+            span.className = `vela ${obterClasseCor(valor)}`;
+            span.textContent = valor.toFixed(2) + 'x';
+            grid.appendChild(span);
+        });
+
+        atualizarEstatisticas();
+    }
+
+    function adicionarVela() {
+        const input = document.getElementById('novaVela');
+        const valor = parseFloat(input.value);
+
+        if (isNaN(valor) || valor < 1.00) {
+            alert('Digite um multiplicador válido (mínimo 1.00).');
+            return;
+        }
+
+        // Adiciona no início da lista (como no jogo real) e mantém até 28 itens
+        historico.unshift(valor);
+        if (historico.length > 28) historico.pop();
+
+        input.value = '';
+        renderizar();
+    }
+
+    function atualizarEstatisticas() {
+        const indiceUltimaRosa = historico.findIndex(v => v >= 10.00);
+        const indicador = document.getElementById('indicadorRosa');
+        const detalhe = document.getElementById('detalheAnalise');
+
+        if (indiceUltimaRosa === -1) {
+            indicador.textContent = 'Sem velas rosa recentes';
+            detalhe.textContent = `Nenhuma vela ≥ 10.00x nas últimas ${historico.length} rondas registradas.`;
+        } else if (indiceUltimaRosa === 0) {
+            indicador.textContent = `Vela Rosa Acabou de Sair! (${historico[0].toFixed(2)}x)`;
+            detalhe.textContent = 'Ciclo reiniciado. Observe as próximas rondas.';
+        } else {
+            indicador.textContent = `${indiceUltimaRosa} rondas sem vela rosa`;
+            detalhe.textContent = `Última vela rosa foi de ${historico[indiceUltimaRosa].toFixed(2)}x há ${indiceUltimaRosa} jogada(s).`;
+        }
+    }
+
+    function selecionarCasa(botao, nomeCasa) {
+        document.querySelectorAll('.casa-btn').forEach(b => b.classList.remove('ativo'));
+        botao.classList.add('ativo');
+        document.getElementById('casaAtivaTexto').textContent = `Conectado ao modo de registro: ${nomeCasa}`;
+    }
+
+    function limparHistorico() {
+        if (confirm('Deseja limpar todo o histórico de velas?')) {
+            historico = [];
+            renderizar();
+        }
+    }
+
+    // Inicializa a tela
+    renderizar();
+</script>
+
+</body>
+</html>
